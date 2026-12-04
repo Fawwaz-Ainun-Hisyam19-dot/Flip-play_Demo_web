@@ -1,0 +1,241 @@
+/* ==========================================================================
+   FlipPlay - Sleek Streaming Platform Theme
+   ========================================================================== */
+
+/* 1. Import & Sources */
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+
+@source "./index.html";
+@source "./script.js";
+@source "./js/*.js";
+
+/* 2. Theme Customization */
+@theme {
+  /* Color Palette - Cyber Violet & Neon Cyan Streaming */
+  --color-canvas: #07050e;
+  --color-panel: #110d1f;
+  --color-soft: #19142b;
+  --color-ink: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-line: rgba(168, 85, 247, 0.18);
+  --color-brand: #a855f7;
+  --color-strong: #9333ea;
+  --color-contrast: #ffffff;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* 3. Base Styles */
+@layer base {
+  html {
+    @apply scroll-smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased selection:bg-purple-500/30 selection:text-purple-200;
+    background-color: #07050e;
+    color: #f8fafc;
+    overflow-x: hidden;
+  }
+
+  button,
+  select {
+    @apply cursor-pointer;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #07050e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #271f40;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4c3778;
+  }
+}
+
+/* 4. Utility Classes */
+@layer utilities {
+  .glass-card {
+    background: rgba(17, 13, 31, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+  }
+
+  .glass-nav {
+    background: rgba(7, 5, 14, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 35px -5px rgba(168, 85, 247, 0.4);
+  }
+
+  .glow-purple-sm {
+    box-shadow: 0 0 20px -3px rgba(168, 85, 247, 0.3);
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 35px -5px rgba(6, 182, 212, 0.4);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #ffffff 20%, #c084fc 60%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-brand {
+    background: linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #06b6d4 100%);
+  }
+}
+
+/* 5. The Vibe Grid - Spinner & Card Animations */
+@keyframes vibe-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes vibe-pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.5); }
+  70% { box-shadow: 0 0 0 20px rgba(168, 85, 247, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0); }
+}
+
+.vibe-spinner {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 4px solid rgba(168, 85, 247, 0.15);
+  border-top-color: #a855f7;
+  animation: vibe-spin 0.8s linear infinite, vibe-pulse-ring 2s ease infinite;
+}
+
+/* Active Aura Button */
+.active-aura {
+  background: linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #06b6d4 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(168, 85, 247, 0.5) !important;
+  box-shadow: 0 0 25px -3px rgba(168, 85, 247, 0.4);
+}
+
+/* Line Clamp Utilities */
+@layer utilities {
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* Aura Badges */
+.badge-high-energy {
+  background-color: rgba(220, 38, 38, 0.85);
+  color: #fef2f2;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+}
+.badge-melancholy {
+  background-color: rgba(37, 99, 235, 0.85);
+  color: #eff6ff;
+  border: 1px solid rgba(59, 130, 246, 0.5);
+}
+.badge-binge-mode {
+  background-color: rgba(217, 119, 6, 0.85);
+  color: #fffbeb;
+  border: 1px solid rgba(245, 158, 11, 0.5);
+}
+.badge-chill {
+  background-color: rgba(22, 163, 74, 0.85);
+  color: #f0fdf4;
+  border: 1px solid rgba(34, 197, 94, 0.5);
+}
+.badge-romance {
+  background-color: rgba(219, 39, 119, 0.85);
+  color: #fdf2f8;
+  border: 1px solid rgba(236, 72, 153, 0.5);
+}
+
+/* Media Type Badges */
+.badge-media-anime {
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.95), rgba(126, 34, 206, 0.95));
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  color: #ffffff;
+}
+.badge-media-manga {
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.95), rgba(13, 148, 136, 0.95));
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  color: #ffffff;
+}
+.badge-media-drama {
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.95), rgba(190, 18, 60, 0.95));
+  border: 1px solid rgba(251, 113, 133, 0.4);
+  color: #ffffff;
+}
+.badge-media-lightnovel {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.95), rgba(180, 83, 9, 0.95));
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  color: #ffffff;
+}
+
+/* Active Media Filter Tab */
+.active-media-tab {
+  background: linear-gradient(135deg, #9333ea 0%, #3b82f6 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(168, 85, 247, 0.6) !important;
+  box-shadow: 0 0 20px -2px rgba(168, 85, 247, 0.45);
+}
+
+.score-high {
+  color: #fbbf24;
+}
+.score-med {
+  color: #4ade80;
+}
+.score-low {
+  color: #94a3b8;
+}
+
+/* Vibe Card Hover Glow */
+.vibe-card:hover {
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    0 0 30px -5px rgba(168, 85, 247, 0.2);
+}
+
+/* 6. Accessibility Preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .vibe-spinner {
+    animation: vibe-spin 1.5s linear infinite;
+  }
+  .vibe-card {
+    transition: none !important;
+  }
+}
