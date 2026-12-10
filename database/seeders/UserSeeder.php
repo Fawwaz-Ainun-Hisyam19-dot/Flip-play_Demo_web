@@ -11,7 +11,7 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Buat User Demo 1
+        // 1. Akun User Biasa 1 (role default: 'user')
         $user1 = User::firstOrCreate(
             ['email' => 'vip_user@flipplay.id'],
             [
@@ -20,7 +20,7 @@ class UserSeeder extends Seeder
             ]
         );
 
-        // 2. Buat User Demo 2
+        // 2. Akun User Biasa 2 (role default: 'user')
         $user2 = User::firstOrCreate(
             ['email' => 'otaku_reader@flipplay.id'],
             [
@@ -28,6 +28,17 @@ class UserSeeder extends Seeder
                 'password' => Hash::make('password123'),
             ]
         );
+
+        // 3. Akun Creator Resmi (dibuat melalui seeder, tidak bisa dari register)
+        $creator = User::firstOrCreate(
+            ['email' => 'creator@flipplay.id'],
+            [
+                'name'     => 'FlipPlay Official Creator',
+                'password' => Hash::make('password123'),
+            ]
+        );
+        $creator->role = 'creator';
+        $creator->save();
 
         // Pasangkan koleksi awal (attach Many-to-Many)
         $hutanCahaya = Media::where('title', 'Hutan Cahaya')->first();

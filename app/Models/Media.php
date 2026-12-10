@@ -18,6 +18,8 @@ class Media extends Model
         'creator',
         'release_year',
         'description',
+        'thumbnail',
+        'creator_id',
     ];
 
     protected $casts = [
@@ -32,5 +34,13 @@ class Media extends Model
         return $this->belongsToMany(User::class, 'media_user')
                     ->withPivot('status')
                     ->withTimestamps();
+    }
+
+    /**
+     * Relasi BelongsTo: Akun creator yang mengunggah konten melalui Creator Studio.
+     */
+    public function uploadedBy()
+    {
+        return $this->belongsTo(User::class, 'creator_id');
     }
 }

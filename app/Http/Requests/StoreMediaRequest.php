@@ -48,18 +48,27 @@ class StoreMediaRequest extends FormRequest
                 'nullable',
                 'string',
             ],
+            'thumbnail' => [
+                'nullable',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:2048',
+            ],
         ];
     }
 
     public function messages(): array
     {
         return [
-            'title.required' => 'Judul media wajib diisi.',
-            'title.unique'   => 'Judul media sudah terdaftar dalam sistem FlipPlay.',
-            'type.required'  => 'Jenis media (type) wajib diisi.',
-            'type.in'        => 'Jenis media harus berupa anime atau manga.',
-            'genre.required' => 'Genre media wajib diisi.',
+            'title.required'       => 'Judul media wajib diisi.',
+            'title.unique'         => 'Judul media sudah terdaftar dalam sistem FlipPlay.',
+            'type.required'        => 'Jenis media (type) wajib diisi.',
+            'type.in'              => 'Jenis media harus berupa anime atau manga.',
+            'genre.required'       => 'Genre media wajib diisi.',
             'release_year.integer' => 'Tahun rilis harus berupa angka tahun yang valid.',
+            'thumbnail.image'      => 'File thumbnail harus berupa gambar.',
+            'thumbnail.mimes'      => 'Format thumbnail harus jpg, jpeg, png, atau webp.',
+            'thumbnail.max'        => 'Ukuran thumbnail maksimal adalah 2 MB (2048 KB).',
         ];
     }
 }
