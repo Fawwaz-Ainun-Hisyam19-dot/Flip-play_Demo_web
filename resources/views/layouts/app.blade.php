@@ -50,13 +50,22 @@
                 </span>
             </a>
 
-            <!-- Navigasi Utama -->
-            <nav class="flex flex-wrap items-center gap-3 sm:gap-6 text-xs sm:text-sm font-semibold">
+            <!-- Navigasi Utama Lengkap -->
+            <nav class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm font-semibold">
                 <a href="/#beranda" class="transition {{ request()->is('/') ? 'text-white' : 'text-slate-300 hover:text-white' }}">
                     Beranda
                 </a>
+                <a href="/#vibe-grid" class="text-slate-300 transition hover:text-purple-300">
+                    The Vibe Grid
+                </a>
                 <a href="/#katalog" class="text-slate-300 transition hover:text-purple-300">
                     Katalog
+                </a>
+                <a href="/#tentang" class="hidden lg:inline-block text-slate-300 transition hover:text-purple-300">
+                    Tentang
+                </a>
+                <a href="/#kontak" class="hidden lg:inline-block text-slate-300 transition hover:text-purple-300">
+                    Kontak
                 </a>
 
                 <!-- Muncul hanya saat sudah login -->
@@ -70,7 +79,7 @@
                 </a>
 
                 <!-- Guest Buttons -->
-                <div id="navGuest" class="flex items-center gap-2.5 pl-2 border-l border-purple-900/40">
+                <div id="navGuest" class="flex items-center gap-2 pl-2 border-l border-purple-900/40">
                     <a href="/login" class="rounded-full border border-purple-700/40 bg-purple-950/40 px-4 py-2 text-xs font-bold text-slate-200 transition hover:border-purple-400 hover:text-white">
                         Login
                     </a>
@@ -80,10 +89,10 @@
                 </div>
 
                 <!-- Authenticated User & Logout -->
-                <div id="navAuth" class="hidden flex items-center gap-2.5 pl-2 border-l border-purple-900/40">
+                <div id="navAuth" class="hidden flex items-center gap-2 pl-2 border-l border-purple-900/40">
                     <div class="hidden sm:flex items-center gap-2 rounded-full border border-purple-800/40 bg-purple-950/30 px-3 py-1.5 text-xs">
                         <i class="fa-solid fa-circle-user text-purple-400"></i>
-                        <span id="navUserName" class="max-w-[130px] truncate text-slate-100">User</span>
+                        <span id="navUserName" class="max-w-[120px] truncate text-slate-100">User</span>
                         <span id="navUserRole" class="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase">user</span>
                     </div>
                     <button id="btnLogout" onclick="performLogout()" class="rounded-full border border-rose-500/30 bg-rose-500/10 px-3.5 py-1.5 text-xs font-bold text-rose-300 transition hover:bg-rose-600 hover:text-white">
@@ -115,9 +124,32 @@
         @yield('content')
     </main>
 
-    <!-- FOOTER -->
-    <footer class="border-t border-purple-900/30 bg-[#07050e] py-6 text-center text-xs text-slate-500">
-        <span class="font-bold text-slate-300">Flip<span class="gradient-text">Play</span> PRO</span> &copy; {{ date('Y') }} • Laravel REST API + JWT Auth + RBAC + File Upload
+    <!-- FOOTER FLIPPLAY PRO -->
+    <footer class="border-t border-purple-900/30 bg-[#05040a] py-10">
+        <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
+            <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between border-b border-purple-900/20 pb-6">
+                <div>
+                    <a href="/#beranda" class="inline-flex items-center gap-3">
+                        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl gradient-brand text-white text-sm font-bold">
+                            <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current"><path d="m8 5 11 7-11 7V5Z" /></svg>
+                        </span>
+                        <span class="text-lg font-black tracking-tight text-white">Flip<span class="gradient-text">Play</span></span>
+                    </a>
+                    <p class="mt-2 text-xs text-slate-400">Platform tontonan anime & bacaan digital dalam satu genggaman.</p>
+                </div>
+                <nav class="flex flex-wrap gap-6 text-xs text-slate-300 font-medium">
+                    <a href="/#beranda" class="hover:text-purple-400 transition">Beranda</a>
+                    <a href="/#vibe-grid" class="hover:text-purple-400 transition">The Vibe Grid</a>
+                    <a href="/#katalog" class="hover:text-purple-400 transition">Katalog</a>
+                    <a href="/#tentang" class="hover:text-purple-400 transition">Tentang Kami</a>
+                    <a href="/#kontak" class="hover:text-purple-400 transition">Kontak</a>
+                </nav>
+            </div>
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-slate-500">
+                <p>&copy; {{ date('Y') }} FlipPlay Digital Platform. Laravel REST API + JWT Auth + RBAC.</p>
+                <a href="/#beranda" class="text-purple-400 hover:text-white underline transition">Kembali ke atas &uarr;</a>
+            </div>
+        </div>
     </footer>
 
     <script src="/js/api.js"></script>
