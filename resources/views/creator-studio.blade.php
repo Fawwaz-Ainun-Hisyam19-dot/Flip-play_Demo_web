@@ -1,20 +1,19 @@
 @extends('layouts.app')
 
-@section('title', 'Creator Studio — FlipPlay')
+@section('title', 'Creator Studio — FlipPlay PRO')
 
 @section('content')
-<div class="space-y-8">
+<div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16 py-8 space-y-8">
 
-    <!-- HEADER CREATOR STUDIO -->
-    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-purple-900/30 pb-5">
         <div>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold uppercase">
+            <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-500/30 text-[10px] font-bold uppercase">
                 <i class="fa-solid fa-shield-halved"></i> Role: creator
             </span>
-            <h1 class="text-2xl font-extrabold text-slate-100 mt-2">Creator Studio</h1>
-            <p class="text-xs text-slate-400">Kelola konten Anime & Manga serta unggah cover/thumbnail ke public storage (<code class="text-emerald-400">/api/creator/media</code>)</p>
+            <h1 class="text-2xl font-black text-white mt-2">Creator <span class="gradient-text">Studio</span></h1>
+            <p class="text-xs text-slate-400">Kelola konten Anime & Manga serta unggah cover ke public storage (<code class="text-purple-300">/api/creator/media</code>)</p>
         </div>
-        <a href="/" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">
+        <a href="/#katalog" class="px-4 py-2 rounded-full border border-purple-700/40 bg-purple-950/40 hover:bg-purple-900/40 text-xs font-semibold text-slate-200 transition">
             <i class="fa-solid fa-eye mr-1.5"></i> Lihat Katalog Publik
         </a>
     </div>
@@ -22,12 +21,12 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
         <!-- FORM TAMBAH / EDIT KONTEN (FormData + File Upload) -->
-        <section class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 space-y-5 h-fit">
+        <section class="glass-card border border-purple-900/40 rounded-3xl p-6 space-y-5 h-fit shadow-xl">
             <div class="flex items-center justify-between">
-                <h2 id="formTitle" class="text-base font-bold text-slate-100 flex items-center gap-2">
-                    <i class="fa-solid fa-plus-circle text-emerald-400"></i> Tambah Konten Baru
+                <h2 id="formTitle" class="text-base font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-plus-circle text-purple-400"></i> Tambah Konten Baru
                 </h2>
-                <button id="btnCancelEdit" type="button" onclick="resetFormMode()" class="hidden text-xs text-slate-400 hover:text-slate-200 underline">
+                <button id="btnCancelEdit" type="button" onclick="resetFormMode()" class="hidden text-xs text-slate-400 hover:text-white underline">
                     Batal Edit
                 </button>
             </div>
@@ -39,14 +38,14 @@
 
                 <div>
                     <label class="block font-semibold text-slate-300 mb-1">Judul Konten *</label>
-                    <input type="text" id="title" name="title" placeholder="Contoh: Solo Leveling Season 2" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-emerald-500">
+                    <input type="text" id="title" name="title" placeholder="Contoh: Solo Leveling Season 2" class="w-full bg-[#07050e] border border-purple-900/40 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-purple-500">
                     <p id="err_title" class="text-rose-400 text-[11px] mt-1 hidden"></p>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block font-semibold text-slate-300 mb-1">Jenis Media *</label>
-                        <select id="type" name="type" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-emerald-500">
+                        <select id="type" name="type" class="w-full bg-[#07050e] border border-purple-900/40 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-purple-500">
                             <option value="anime">Anime</option>
                             <option value="manga">Manga</option>
                         </select>
@@ -54,7 +53,7 @@
                     </div>
                     <div>
                         <label class="block font-semibold text-slate-300 mb-1">Tahun Rilis</label>
-                        <input type="number" id="release_year" name="release_year" value="2025" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-emerald-500">
+                        <input type="number" id="release_year" name="release_year" value="2025" class="w-full bg-[#07050e] border border-purple-900/40 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-purple-500">
                         <p id="err_release_year" class="text-rose-400 text-[11px] mt-1 hidden"></p>
                     </div>
                 </div>
@@ -62,29 +61,29 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block font-semibold text-slate-300 mb-1">Genre *</label>
-                        <input type="text" id="genre" name="genre" placeholder="Action, Fantasy" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-emerald-500">
+                        <input type="text" id="genre" name="genre" placeholder="Action, Fantasy" class="w-full bg-[#07050e] border border-purple-900/40 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-purple-500">
                         <p id="err_genre" class="text-rose-400 text-[11px] mt-1 hidden"></p>
                     </div>
                     <div>
                         <label class="block font-semibold text-slate-300 mb-1">Studio / Author</label>
-                        <input type="text" id="creator" name="creator" placeholder="A-1 Pictures" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-emerald-500">
+                        <input type="text" id="creator" name="creator" placeholder="A-1 Pictures" class="w-full bg-[#07050e] border border-purple-900/40 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-purple-500">
                         <p id="err_creator" class="text-rose-400 text-[11px] mt-1 hidden"></p>
                     </div>
                 </div>
 
                 <div>
                     <label class="block font-semibold text-slate-300 mb-1">Sinopsis</label>
-                    <textarea id="description" name="description" rows="3" placeholder="Deskripsi singkat konten..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-emerald-500"></textarea>
+                    <textarea id="description" name="description" rows="3" placeholder="Deskripsi singkat konten..." class="w-full bg-[#07050e] border border-purple-900/40 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-purple-500"></textarea>
                 </div>
 
                 <div>
                     <label class="block font-semibold text-slate-300 mb-1">Cover / Thumbnail (JPG, PNG, WEBP max 2MB)</label>
-                    <input type="file" id="thumbnail" name="thumbnail" accept="image/jpeg,image/png,image/webp" onchange="previewSelectedImage(event)" class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-500/15 file:text-emerald-300 hover:file:bg-emerald-500/25 cursor-pointer bg-slate-950 border border-slate-800 rounded-xl p-1.5">
+                    <input type="file" id="thumbnail" name="thumbnail" accept="image/jpeg,image/png,image/webp" onchange="previewSelectedImage(event)" class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-purple-500/20 file:text-purple-200 hover:file:bg-purple-600/30 cursor-pointer bg-[#07050e] border border-purple-900/40 rounded-xl p-1.5">
                     <p id="err_thumbnail" class="text-rose-400 text-[11px] mt-1 hidden"></p>
-                    <img id="thumbnailPreview" src="" alt="Preview Cover" class="hidden mt-3 w-full h-36 object-cover rounded-xl border border-slate-800">
+                    <img id="thumbnailPreview" src="" alt="Preview Cover" class="hidden mt-3 w-full h-36 object-cover rounded-xl border border-purple-900/40">
                 </div>
 
-                <button type="submit" id="btnCreatorSubmit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition shadow-lg shadow-emerald-500/20">
+                <button type="submit" id="btnCreatorSubmit" class="w-full py-3 rounded-full gradient-brand text-white font-extrabold transition shadow-lg glow-purple hover:brightness-110">
                     <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> Simpan Konten
                 </button>
             </form>
@@ -93,8 +92,8 @@
         <!-- DAFTAR KONTEN CREATOR -->
         <section class="lg:col-span-2 space-y-4">
             <div class="flex items-center justify-between">
-                <h2 class="text-base font-bold text-slate-100">Daftar Konten Terkelola</h2>
-                <button onclick="loadCreatorMedia()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:bg-slate-800 text-xs text-slate-300 transition">
+                <h2 class="text-base font-bold text-white">Daftar Konten Terkelola</h2>
+                <button onclick="loadCreatorMedia()" class="px-3.5 py-1.5 rounded-full bg-purple-950/40 border border-purple-800/40 hover:bg-purple-900/40 text-xs text-slate-200 transition">
                     <i class="fa-solid fa-rotate mr-1"></i> Refresh
                 </button>
             </div>
@@ -109,7 +108,6 @@
 
 @push('scripts')
 <script>
-    // ROUTE GUARD: Hanya mengizinkan pengguna yang login DAN memiliki role 'creator'
     (function enforceCreatorGuard() {
         if (!AuthStorage.isLoggedIn()) {
             sessionStorage.setItem('flipplay_flash_error', 'Silakan login sebagai creator untuk mengakses Creator Studio.');
@@ -134,8 +132,8 @@
     async function loadCreatorMedia() {
         const container = document.getElementById('studioListContainer');
         container.innerHTML = `
-            <div class="py-12 text-center text-slate-400 text-xs bg-slate-900/50 border border-slate-800 rounded-2xl">
-                <i class="fa-solid fa-spinner fa-spin text-2xl text-emerald-400 mb-2"></i>
+            <div class="py-12 text-center text-slate-400 text-xs glass-card border border-purple-900/30 rounded-3xl">
+                <i class="fa-solid fa-spinner fa-spin text-2xl text-purple-400 mb-2"></i>
                 <p>Memuat daftar konten Creator Studio...</p>
             </div>
         `;
@@ -146,7 +144,7 @@
 
             if (loadedItems.length === 0) {
                 container.innerHTML = `
-                    <div class="py-12 text-center text-slate-500 text-xs bg-slate-900/50 border border-slate-800 rounded-2xl">
+                    <div class="py-12 text-center text-slate-400 text-xs glass-card border border-purple-900/30 rounded-3xl">
                         Belum ada konten. Tambahkan konten pertama melalui form di sebelah kiri.
                     </div>
                 `;
@@ -154,25 +152,25 @@
             }
 
             container.innerHTML = loadedItems.map(item => `
-                <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="glass-card border border-purple-900/30 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div class="flex items-start gap-4 min-w-0">
                         ${item.thumbnail_url
                             ? `<a href="${item.thumbnail_url}" target="_blank" title="Buka gambar di tab baru">
-                                   <img src="${item.thumbnail_url}" alt="${escapeHtml(item.title)}" class="w-20 h-20 object-cover rounded-xl border border-slate-700 shrink-0 hover:opacity-90">
+                                   <img src="${item.thumbnail_url}" alt="${escapeHtml(item.title)}" class="w-20 h-20 object-cover rounded-xl border border-purple-700/40 shrink-0 hover:opacity-90">
                                </a>`
-                            : `<div class="w-20 h-20 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-slate-600 shrink-0">
+                            : `<div class="w-20 h-20 rounded-xl bg-[#07050e] border border-purple-900/30 flex items-center justify-center text-slate-500 shrink-0">
                                    <i class="fa-regular fa-image text-xl"></i>
                                </div>`
                         }
                         <div class="min-w-0 space-y-1">
                             <div class="flex items-center gap-2">
-                                <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${item.type}</span>
-                                <span class="text-xs text-slate-500 font-mono">${item.release_year || '-'}</span>
+                                <span class="text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-500/30">${item.type}</span>
+                                <span class="text-xs text-slate-400 font-mono">${item.release_year || '-'}</span>
                             </div>
-                            <h3 class="font-bold text-slate-100 text-sm truncate">${escapeHtml(item.title)}</h3>
+                            <h3 class="font-bold text-white text-sm truncate">${escapeHtml(item.title)}</h3>
                             <p class="text-[11px] text-slate-400">${escapeHtml(item.genre)} • ${escapeHtml(item.creator || '-')}</p>
                             ${item.thumbnail_url
-                                ? `<a href="${item.thumbnail_url}" target="_blank" class="inline-block text-[11px] text-teal-400 hover:underline break-all">
+                                ? `<a href="${item.thumbnail_url}" target="_blank" class="inline-block text-[11px] text-cyan-300 hover:underline break-all">
                                        <i class="fa-solid fa-link mr-1"></i> ${item.thumbnail_url}
                                    </a>`
                                 : `<span class="text-[11px] text-slate-500 italic">Belum ada thumbnail</span>`
@@ -181,10 +179,10 @@
                     </div>
 
                     <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
-                        <button onclick="startEdit(${item.id})" class="px-3 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500 hover:text-slate-950 text-sky-300 border border-sky-500/30 text-xs font-semibold transition">
+                        <button onclick="startEdit(${item.id})" class="px-3.5 py-2 rounded-full bg-cyan-500/15 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 border border-cyan-500/30 text-xs font-semibold transition">
                             <i class="fa-solid fa-pen-to-square mr-1"></i> Edit
                         </button>
-                        <button onclick="deleteCreatorMedia(${item.id}, this)" class="px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500 hover:text-white text-rose-400 border border-rose-500/20 text-xs font-semibold transition">
+                        <button onclick="deleteCreatorMedia(${item.id}, this)" class="px-3.5 py-2 rounded-full bg-rose-500/10 hover:bg-rose-600 hover:text-white text-rose-300 border border-rose-500/30 text-xs font-semibold transition">
                             <i class="fa-solid fa-trash-can mr-1"></i> Hapus
                         </button>
                     </div>
@@ -192,7 +190,7 @@
             `).join('');
         } catch (err) {
             container.innerHTML = `
-                <div class="py-10 px-4 text-center text-rose-300 text-xs bg-rose-950/40 border border-rose-500/40 rounded-2xl">
+                <div class="py-10 px-4 text-center text-rose-300 text-xs bg-rose-950/40 border border-rose-500/40 rounded-3xl">
                     <i class="fa-solid fa-ban text-2xl mb-2 text-rose-400"></i>
                     <p class="font-bold">Gagal Mengakses Creator Studio (HTTP ${err.status || 500})</p>
                     <p class="mt-1">${err.message}</p>
@@ -209,7 +207,6 @@
         const alertBox = document.getElementById('studioFormAlert');
         const editingId = document.getElementById('editingId').value;
 
-        // Gunakan FormData agar mendukung upload file multipart/form-data
         const formData = new FormData();
         formData.append('title', document.getElementById('title').value.trim());
         formData.append('type', document.getElementById('type').value);
@@ -224,7 +221,6 @@
             formData.append('thumbnail', fileInput.files[0]);
         }
 
-        // Method Spoofing (_method=PATCH) agar file upload di method update tetap terbaca oleh Laravel
         let endpoint = '/creator/media';
         if (editingId) {
             endpoint = `/creator/media/${editingId}`;
@@ -280,10 +276,11 @@
             preview.classList.add('hidden');
         }
 
-        document.getElementById('formTitle').innerHTML = '<i class="fa-solid fa-pen-to-square text-sky-400"></i> Edit Konten #' + item.id;
+        document.getElementById('formTitle').innerHTML = '<i class="fa-solid fa-pen-to-square text-cyan-400"></i> Edit Konten #' + item.id;
         document.getElementById('btnCancelEdit').classList.remove('hidden');
-        document.getElementById('btnCreatorSubmit').innerHTML = '<i class="fa-solid fa-floppy-disk mr-1.5"></i> Update Konten';
-        document.getElementById('btnCreatorSubmit').dataset.originalHtml = '<i class="fa-solid fa-floppy-disk mr-1.5"></i> Update Konten';
+        const submitBtn = document.getElementById('btnCreatorSubmit');
+        submitBtn.innerHTML = '<i class="fa-solid fa-floppy-disk mr-1.5"></i> Update Konten';
+        submitBtn.dataset.originalHtml = '<i class="fa-solid fa-floppy-disk mr-1.5"></i> Update Konten';
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -292,7 +289,7 @@
         document.getElementById('creatorForm').reset();
         document.getElementById('editingId').value = '';
         document.getElementById('thumbnailPreview').classList.add('hidden');
-        document.getElementById('formTitle').innerHTML = '<i class="fa-solid fa-plus-circle text-emerald-400"></i> Tambah Konten Baru';
+        document.getElementById('formTitle').innerHTML = '<i class="fa-solid fa-plus-circle text-purple-400"></i> Tambah Konten Baru';
         document.getElementById('btnCancelEdit').classList.add('hidden');
         const submitBtn = document.getElementById('btnCreatorSubmit');
         submitBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> Simpan Konten';

@@ -1,73 +1,92 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'FlipPlay — Platform Anime & Manga')</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>@yield('title', 'FlipPlay PRO | Platform Streaming & Reading Digital')</title>
+
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%23a855f7%22/%3E%3Cpath%20d%3D%22m11%208%2013%208-13%208V8Z%22%20fill%3D%22%23ffffff%22/%3E%3C/svg%3E" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/css/output.css" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #07050e; }
+        .gradient-brand { background: linear-gradient(135deg, #9333ea 0%, #6366f1 55%, #06b6d4 100%); }
+        .gradient-text { background: linear-gradient(135deg, #c084fc 0%, #818cf8 50%, #22d3ee 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass-nav { background: rgba(7, 5, 14, 0.85); backdrop-filter: blur(16px); }
+        .glass-card { background: rgba(17, 13, 30, 0.72); backdrop-filter: blur(14px); }
+        .glow-purple { box-shadow: 0 10px 35px -5px rgba(147, 51, 234, 0.45); }
     </style>
     <script>
-        // Konfigurasi Base URL API terpusat dari Environment Variable (.env)
+        // Base URL API terpusat dari Environment Variable (.env)
         window.FLIPPLAY_CONFIG = {
             apiBaseUrl: @json(rtrim(env('VITE_API_BASE_URL', url('/api')), '/'))
         };
     </script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+<body class="bg-[#07050e] text-slate-100 min-h-screen flex flex-col antialiased selection:bg-purple-500/30 selection:text-purple-200">
 
-    <!-- NAVBAR -->
-    <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
-            <a href="/" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-slate-950 font-black text-lg shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition">
-                    <i class="fa-solid fa-play"></i>
-                </div>
-                <div>
-                    <span class="text-lg font-extrabold tracking-tight bg-gradient-to-r from-emerald-400 to-teal-200 bg-clip-text text-transparent">
-                        FlipPlay
-                    </span>
-                    <p class="text-[11px] text-slate-400">Anime & Manga Streaming • Modul 6</p>
-                </div>
+    <!-- NAVBAR TERPADU TEMA FLIPPLAY PRO -->
+    <header class="glass-nav sticky top-0 z-50 border-b border-purple-900/30">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-3.5 sm:px-10 lg:px-16">
+
+            <!-- Logo Brand -->
+            <a href="/" class="inline-flex items-center gap-3 group">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl gradient-brand text-white shadow-lg shadow-purple-600/30 transition-transform duration-300 group-hover:scale-110">
+                    <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current">
+                        <path d="m8 5 11 7-11 7V5Z" />
+                    </svg>
+                </span>
+                <span class="text-xl font-extrabold tracking-tight text-white flex items-center gap-1.5">
+                    Flip<span class="gradient-text">Play</span>
+                    <span class="rounded-md bg-purple-500/20 px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-purple-300 border border-purple-500/30">PRO</span>
+                </span>
             </a>
 
-            <!-- Navigation Links -->
-            <nav class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-semibold">
-                <a href="/" class="px-3 py-2 rounded-xl hover:bg-slate-800 transition {{ request()->is('/') ? 'bg-slate-800 text-emerald-400' : 'text-slate-300' }}">
-                    <i class="fa-solid fa-house mr-1.5"></i> Katalog
+            <!-- Navigasi Utama -->
+            <nav class="flex flex-wrap items-center gap-3 sm:gap-6 text-xs sm:text-sm font-semibold">
+                <a href="/#beranda" class="transition {{ request()->is('/') ? 'text-white' : 'text-slate-300 hover:text-white' }}">
+                    Beranda
+                </a>
+                <a href="/#katalog" class="text-slate-300 transition hover:text-purple-300">
+                    Katalog
                 </a>
 
-                <!-- Muncul hanya jika sudah login -->
-                <a id="navCollections" href="/collections" class="hidden px-3 py-2 rounded-xl hover:bg-slate-800 transition {{ request()->is('collections') ? 'bg-slate-800 text-emerald-400' : 'text-slate-300' }}">
-                    <i class="fa-solid fa-bookmark mr-1.5"></i> Koleksi Saya
+                <!-- Muncul hanya saat sudah login -->
+                <a id="navCollections" href="/collections" class="hidden transition {{ request()->is('collections') ? 'text-purple-300' : 'text-slate-300 hover:text-white' }}">
+                    <i class="fa-solid fa-bookmark mr-1 text-purple-400"></i> Koleksi Saya
                 </a>
 
-                <!-- Muncul HANYA jika role === 'creator' -->
-                <a id="navCreatorStudio" href="/creator-studio" class="hidden px-3 py-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 transition {{ request()->is('creator-studio') ? 'ring-2 ring-emerald-400/50' : '' }}">
-                    <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> Creator Studio
+                <!-- Muncul HANYA untuk role 'creator' -->
+                <a id="navCreatorStudio" href="/creator-studio" class="hidden rounded-full border border-purple-500/40 bg-purple-500/15 px-3.5 py-1.5 text-xs font-bold text-purple-200 transition hover:bg-purple-600 hover:text-white {{ request()->is('creator-studio') ? 'ring-2 ring-purple-400/50' : '' }}">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Creator Studio
                 </a>
 
-                <!-- Guest Menu -->
-                <div id="navGuest" class="flex items-center gap-2">
-                    <a href="/login" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+                <!-- Guest Buttons -->
+                <div id="navGuest" class="flex items-center gap-2.5 pl-2 border-l border-purple-900/40">
+                    <a href="/login" class="rounded-full border border-purple-700/40 bg-purple-950/40 px-4 py-2 text-xs font-bold text-slate-200 transition hover:border-purple-400 hover:text-white">
                         Login
                     </a>
-                    <a href="/register" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition shadow-lg shadow-emerald-500/20">
+                    <a href="/register" class="rounded-full gradient-brand px-4 py-2 text-xs font-bold text-white shadow-lg shadow-purple-600/25 transition hover:scale-105">
                         Register
                     </a>
                 </div>
 
-                <!-- Authenticated User Info & Logout -->
-                <div id="navAuth" class="hidden flex items-center gap-2.5 pl-2 border-l border-slate-800">
-                    <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800">
-                        <i class="fa-solid fa-circle-user text-emerald-400 text-sm"></i>
-                        <span id="navUserName" class="text-slate-200 max-w-[140px] truncate">User</span>
-                        <span id="navUserRole" class="px-2 py-0.5 text-[10px] uppercase font-bold rounded-full bg-slate-800 text-slate-300">user</span>
+                <!-- Authenticated User & Logout -->
+                <div id="navAuth" class="hidden flex items-center gap-2.5 pl-2 border-l border-purple-900/40">
+                    <div class="hidden sm:flex items-center gap-2 rounded-full border border-purple-800/40 bg-purple-950/30 px-3 py-1.5 text-xs">
+                        <i class="fa-solid fa-circle-user text-purple-400"></i>
+                        <span id="navUserName" class="max-w-[130px] truncate text-slate-100">User</span>
+                        <span id="navUserRole" class="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase">user</span>
                     </div>
-                    <button id="btnLogout" onclick="performLogout()" class="px-3.5 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500 hover:text-white text-rose-400 border border-rose-500/20 transition">
+                    <button id="btnLogout" onclick="performLogout()" class="rounded-full border border-rose-500/30 bg-rose-500/10 px-3.5 py-1.5 text-xs font-bold text-rose-300 transition hover:bg-rose-600 hover:text-white">
                         <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
                     </button>
                 </div>
@@ -76,8 +95,8 @@
     </header>
 
     <!-- FLASH / TOAST NOTIFICATION -->
-    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-        <div id="globalToast" class="hidden rounded-2xl p-4 border text-xs transition-all">
+    <div id="toastWrapper" class="mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-16">
+        <div id="globalToast" class="hidden mt-4 rounded-2xl p-4 border text-xs backdrop-blur-md">
             <div class="flex items-start justify-between gap-3">
                 <div class="flex items-start gap-3">
                     <div id="globalToastIcon" class="text-base mt-0.5"></div>
@@ -92,16 +111,15 @@
     </div>
 
     <!-- MAIN CONTENT -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <main class="flex-1">
         @yield('content')
     </main>
 
     <!-- FOOTER -->
-    <footer class="border-t border-slate-800/80 py-5 text-center text-xs text-slate-500">
-        FlipPlay &copy; {{ date('Y') }} • Integrasi Frontend, JWT Auth, RBAC & File Upload (Modul 6 Web)
+    <footer class="border-t border-purple-900/30 bg-[#07050e] py-6 text-center text-xs text-slate-500">
+        <span class="font-bold text-slate-300">Flip<span class="gradient-text">Play</span> PRO</span> &copy; {{ date('Y') }} • Laravel REST API + JWT Auth + RBAC + File Upload
     </footer>
 
-    <!-- API CLIENT SCRIPT -->
     <script src="/js/api.js"></script>
     <script>
         function showGlobalToast(title, msg, type = 'info') {
@@ -111,17 +129,17 @@
             document.getElementById('globalToastMsg').textContent = msg;
 
             if (type === 'success') {
-                box.className = 'rounded-2xl p-4 border text-xs bg-emerald-950/80 border-emerald-500/40 text-emerald-200 block';
+                box.className = 'mt-4 rounded-2xl p-4 border text-xs bg-emerald-950/80 border-emerald-500/40 text-emerald-200 block';
                 icon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400"></i>';
             } else if (type === 'error') {
-                box.className = 'rounded-2xl p-4 border text-xs bg-rose-950/80 border-rose-500/40 text-rose-200 block';
+                box.className = 'mt-4 rounded-2xl p-4 border text-xs bg-rose-950/80 border-rose-500/40 text-rose-200 block';
                 icon.innerHTML = '<i class="fa-solid fa-circle-exclamation text-rose-400"></i>';
             } else if (type === 'warning') {
-                box.className = 'rounded-2xl p-4 border text-xs bg-amber-950/80 border-amber-500/40 text-amber-200 block';
+                box.className = 'mt-4 rounded-2xl p-4 border text-xs bg-amber-950/80 border-amber-500/40 text-amber-200 block';
                 icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-400"></i>';
             } else {
-                box.className = 'rounded-2xl p-4 border text-xs bg-sky-950/80 border-sky-500/40 text-sky-200 block';
-                icon.innerHTML = '<i class="fa-solid fa-circle-info text-sky-400"></i>';
+                box.className = 'mt-4 rounded-2xl p-4 border text-xs bg-purple-950/80 border-purple-500/40 text-purple-200 block';
+                icon.innerHTML = '<i class="fa-solid fa-circle-info text-purple-400"></i>';
             }
         }
 
@@ -129,7 +147,6 @@
             document.getElementById('globalToast').className = 'hidden';
         }
 
-        // Sinkronkan tampilan Navbar berdasarkan status login & role di localStorage
         function syncNavbarUI() {
             const isLoggedIn = AuthStorage.isLoggedIn();
             const user = AuthStorage.getUser();
@@ -150,10 +167,10 @@
 
                 if (user.role === 'creator') {
                     navCreatorStudio.classList.remove('hidden');
-                    roleBadge.className = 'px-2 py-0.5 text-[10px] uppercase font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+                    roleBadge.className = 'rounded-full px-2 py-0.5 text-[10px] font-bold uppercase bg-purple-500/25 text-purple-200 border border-purple-400/40';
                 } else {
                     navCreatorStudio.classList.add('hidden');
-                    roleBadge.className = 'px-2 py-0.5 text-[10px] uppercase font-bold rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30';
+                    roleBadge.className = 'rounded-full px-2 py-0.5 text-[10px] font-bold uppercase bg-cyan-500/20 text-cyan-300 border border-cyan-500/30';
                 }
             } else {
                 navGuest.classList.remove('hidden');
@@ -166,7 +183,6 @@
         document.addEventListener('DOMContentLoaded', () => {
             syncNavbarUI();
 
-            // Tampilkan flash message jika ada (mis. hasil redirect 401, 403, atau logout)
             const flashErr = sessionStorage.getItem('flipplay_flash_error');
             if (flashErr) {
                 showGlobalToast('Perhatian', flashErr, 'error');

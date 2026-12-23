@@ -1,51 +1,110 @@
 @extends('layouts.app')
 
-@section('title', 'FlipPlay — Katalog Anime & Manga')
+@section('title', 'FlipPlay PRO | Platform Streaming & Reading Digital')
 
 @section('content')
-<div class="space-y-6">
+<!-- 1. HERO SECTION TEMA ASLI FLIPPLAY PRO -->
+<section id="beranda" class="relative overflow-hidden py-14 lg:py-20">
+    <figure class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <img src="/assets/Generated_Image_dy5pabdy5pabdy5p.jpeg" alt=""
+            class="h-full w-full object-cover object-center scale-105 opacity-35 brightness-75 contrast-125 filter blur-[2px]" />
+        <span class="absolute inset-0 bg-gradient-to-t from-[#07050e] via-[#07050e]/80 to-transparent"></span>
+        <span class="absolute inset-0 bg-gradient-to-r from-[#07050e] via-[#07050e]/90 to-transparent"></span>
+        <span class="absolute -top-32 left-1/3 h-96 w-96 rounded-full bg-purple-600/25 blur-[120px]"></span>
+        <span class="absolute bottom-10 right-10 h-80 w-80 rounded-full bg-cyan-600/20 blur-[100px]"></span>
+    </figure>
 
-    <!-- HERO / HEADER KATALOG -->
-    <section class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/50 border border-slate-800 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div class="space-y-2 max-w-2xl">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold">
-                <i class="fa-solid fa-fire"></i> FlipPlay Catalog
-            </span>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-100">
-                Jelajahi Anime & Manga Pilihan
-            </h1>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Seluruh konten dimuat langsung dari Laravel REST API (<code class="text-emerald-400">/api/media</code>). Login untuk menyimpan media ke koleksi pribadi, atau masuk sebagai <strong>Creator</strong> untuk mengelola konten dan mengunggah cover di <strong>Creator Studio</strong>.
-            </p>
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-16">
+        <div class="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+            <div>
+                <p class="mb-5 inline-flex items-center gap-2.5 rounded-full border border-purple-500/30 bg-purple-950/50 px-4 py-1.5 backdrop-blur-md">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-purple-500"></span>
+                    </span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-purple-200">
+                        🔥 TRENDING #1 ANIME & MANGA
+                    </span>
+                </p>
+
+                <h1 class="text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.08]">
+                    Nikmati Cerita Tanpa Batas.<br />
+                    <span class="gradient-text">Tonton & Baca.</span>
+                </h1>
+
+                <p class="mt-5 max-w-xl text-sm sm:text-base leading-relaxed text-slate-300">
+                    Dari anime aksi kualitas 4K Ultra HD hingga manga pilihan. FlipPlay menyatukan pengalaman streaming, koleksi pribadi, dan Creator Studio berbasis Laravel REST API.
+                </p>
+
+                <div class="mt-7 flex flex-wrap items-center gap-3.5" id="heroActionButtons">
+                    <a href="#katalog" class="inline-flex items-center justify-center gap-2.5 rounded-full gradient-brand px-7 py-3.5 text-sm font-extrabold text-white shadow-xl glow-purple transition hover:scale-105">
+                        <i class="fa-solid fa-play"></i> Jelajahi Katalog
+                    </a>
+                    <span id="heroSecondaryBtn"></span>
+                </div>
+            </div>
+
+            <!-- Hero Spotlight Video Card -->
+            <div class="relative">
+                <div class="group relative overflow-hidden rounded-3xl border border-purple-500/30 glass-card p-3 shadow-2xl">
+                    <div class="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-black">
+                        <video autoplay loop muted playsinline controls class="h-full w-full object-cover">
+                            <source src="/assets/Demon Slayer_ Kimetsu no Yaiba Infinity Castle _ MAIN TRAILER.mp4" type="video/mp4" />
+                        </video>
+                        <span class="absolute top-3 left-3 rounded-lg bg-red-600 px-2.5 py-1 text-[11px] font-black tracking-wider text-white shadow">
+                            🔥 MOVIE TRAILER
+                        </span>
+                    </div>
+                    <div class="mt-3.5 flex items-center justify-between px-2 pb-1">
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Demon Slayer: Infinity Castle</h3>
+                            <p class="text-[11px] text-slate-400">Anime Feature &bull; 4K Ultra HD &bull; Sub Indo</p>
+                        </div>
+                        <a href="#katalog" class="rounded-xl bg-purple-600/30 p-2.5 text-purple-300 border border-purple-500/30 hover:bg-purple-600 hover:text-white transition">
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div id="heroRoleCta" class="shrink-0 flex flex-wrap gap-3">
-            <!-- Diisi dinamis oleh JS -->
+    </div>
+</section>
+
+<!-- 2. KATALOG MEDIA FLIPPLAY (TERHUBUNG KE LARAVEL API /api/media) -->
+<section id="katalog" class="scroll-mt-24 border-t border-purple-900/30 bg-[#090712] py-14">
+    <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16 space-y-8">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+                <p class="text-xs font-extrabold tracking-[0.2em] text-purple-400 uppercase">⚡ LIVE LARAVEL REST API</p>
+                <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">
+                    Katalog <span class="gradient-text">FlipPlay</span>
+                </h2>
+            </div>
+
+            <!-- Search & Filter -->
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="relative min-w-[230px]">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-purple-400 text-xs"></i>
+                    <input type="text" id="searchInput" oninput="debounceSearch()" placeholder="Cari judul anime / manga..."
+                        class="w-full rounded-full border border-purple-900/40 bg-purple-950/30 pl-9 pr-4 py-2 text-xs text-white placeholder-slate-400 focus:border-purple-500 focus:outline-none">
+                </div>
+
+                <div class="flex items-center rounded-full border border-purple-900/40 bg-purple-950/30 p-1 text-xs">
+                    <button onclick="setFilterType('')" id="btnFilterAll" class="px-4 py-1.5 rounded-full font-bold transition gradient-brand text-white">Semua</button>
+                    <button onclick="setFilterType('anime')" id="btnFilterAnime" class="px-4 py-1.5 rounded-full font-bold transition text-slate-300 hover:text-white">Anime</button>
+                    <button onclick="setFilterType('manga')" id="btnFilterManga" class="px-4 py-1.5 rounded-full font-bold transition text-slate-300 hover:text-white">Manga</button>
+                </div>
+            </div>
         </div>
-    </section>
 
-    <!-- SEARCH & FILTER BAR -->
-    <section class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center gap-3">
-        <div class="relative flex-1 min-w-[220px]">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-xs"></i>
-            <input type="text" id="searchInput" oninput="debounceSearch()" placeholder="Cari judul anime atau manga..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500">
-        </div>
+        <!-- Media Cards Grid -->
+        <div id="mediaContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
-        <div class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
-            <button onclick="setFilterType('')" id="btnFilterAll" class="px-3.5 py-1.5 rounded-lg font-semibold transition bg-emerald-500 text-slate-950">Semua</button>
-            <button onclick="setFilterType('anime')" id="btnFilterAnime" class="px-3.5 py-1.5 rounded-lg font-semibold transition text-slate-400 hover:text-slate-200">Anime</button>
-            <button onclick="setFilterType('manga')" id="btnFilterManga" class="px-3.5 py-1.5 rounded-lg font-semibold transition text-slate-400 hover:text-slate-200">Manga</button>
-        </div>
-    </section>
-
-    <!-- MEDIA GRID -->
-    <section id="mediaContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Loading state awal -->
-    </section>
-
-    <!-- PAGINATION -->
-    <div id="paginationContainer" class="flex items-center justify-center gap-2 pt-2"></div>
-
-</div>
+        <!-- Pagination -->
+        <div id="paginationContainer" class="flex items-center justify-center gap-2 pt-2"></div>
+    </div>
+</section>
 @endsection
 
 @push('scripts')
@@ -56,28 +115,28 @@
     let searchTimer = null;
 
     document.addEventListener('DOMContentLoaded', () => {
-        renderHeroCta();
+        renderHeroSecondaryCta();
         loadCatalog(1);
     });
 
-    function renderHeroCta() {
-        const container = document.getElementById('heroRoleCta');
+    function renderHeroSecondaryCta() {
+        const container = document.getElementById('heroSecondaryBtn');
         if (!AuthStorage.isLoggedIn()) {
             container.innerHTML = `
-                <a href="/login" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-lg shadow-emerald-500/20">
-                    <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Masuk Sekarang
+                <a href="/login" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-md transition hover:border-purple-400 hover:bg-white/10">
+                    <i class="fa-solid fa-right-to-bracket"></i> Login / Register
                 </a>
             `;
         } else if (AuthStorage.hasRole('creator')) {
             container.innerHTML = `
-                <a href="/creator-studio" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition shadow-lg shadow-emerald-500/20">
-                    <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> Buka Creator Studio
+                <a href="/creator-studio" class="inline-flex items-center justify-center gap-2 rounded-full border border-purple-400/50 bg-purple-600/20 px-7 py-3.5 text-sm font-bold text-purple-200 transition hover:bg-purple-600 hover:text-white">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Buka Creator Studio
                 </a>
             `;
         } else {
             container.innerHTML = `
-                <a href="/collections" class="px-4 py-2.5 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 border border-teal-500/30 font-bold text-xs transition">
-                    <i class="fa-solid fa-bookmark mr-1.5"></i> Lihat Koleksi Saya
+                <a href="/collections" class="inline-flex items-center justify-center gap-2 rounded-full border border-cyan-400/40 bg-cyan-500/15 px-7 py-3.5 text-sm font-bold text-cyan-200 transition hover:bg-cyan-500/25">
+                    <i class="fa-solid fa-bookmark"></i> Koleksi Saya
                 </a>
             `;
         }
@@ -88,7 +147,7 @@
         const container = document.getElementById('mediaContainer');
         container.innerHTML = `
             <div class="col-span-full py-16 text-center text-slate-400 text-xs">
-                <i class="fa-solid fa-spinner fa-spin text-2xl text-emerald-400 mb-3"></i>
+                <i class="fa-solid fa-spinner fa-spin text-2xl text-purple-400 mb-3"></i>
                 <p>Memuat katalog media dari server...</p>
             </div>
         `;
@@ -103,9 +162,8 @@
 
             if (items.length === 0) {
                 container.innerHTML = `
-                    <div class="col-span-full py-16 text-center text-slate-500 text-xs bg-slate-900/50 border border-slate-800 rounded-2xl">
-                        <i class="fa-regular fa-folder-open text-2xl mb-2"></i>
-                        <p>Belum ada konten media yang sesuai filter.</p>
+                    <div class="col-span-full py-14 text-center text-slate-400 text-xs glass-card border border-purple-900/30 rounded-3xl">
+                        Belum ada konten media yang sesuai pencarian.
                     </div>
                 `;
                 document.getElementById('paginationContainer').innerHTML = '';
@@ -116,9 +174,8 @@
             renderPagination(res.meta);
         } catch (err) {
             container.innerHTML = `
-                <div class="col-span-full py-12 text-center text-rose-400 text-xs bg-rose-950/30 border border-rose-500/30 rounded-2xl">
-                    <i class="fa-solid fa-triangle-exclamation text-xl mb-2"></i>
-                    <p>Gagal memuat katalog: ${err.message || 'Server tidak merespons'}</p>
+                <div class="col-span-full py-12 text-center text-rose-300 text-xs bg-rose-950/30 border border-rose-500/30 rounded-3xl">
+                    Gagal memuat katalog: ${err.message || 'Server tidak merespons'}
                 </div>
             `;
         }
@@ -127,40 +184,40 @@
     function renderMediaCard(item) {
         const isAnime = item.type === 'anime';
         const badgeCls = isAnime
-            ? 'bg-sky-500/15 text-sky-300 border-sky-500/30'
-            : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+            ? 'bg-purple-500/20 text-purple-300 border-purple-500/30'
+            : 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30';
 
         const coverHtml = item.thumbnail_url
-            ? `<img src="${item.thumbnail_url}" alt="${escapeHtml(item.title)}" class="w-full h-44 object-cover rounded-xl border border-slate-800">`
-            : `<div class="w-full h-44 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-800 flex flex-col items-center justify-center text-slate-500 text-xs">
-                   <i class="fa-solid ${isAnime ? 'fa-film' : 'fa-book-open'} text-2xl mb-1.5 text-emerald-500/60"></i>
-                   <span>Tidak ada cover</span>
+            ? `<img src="${item.thumbnail_url}" alt="${escapeHtml(item.title)}" class="w-full h-48 object-cover rounded-2xl border border-purple-900/30">`
+            : `<div class="w-full h-48 rounded-2xl bg-gradient-to-br from-purple-950/60 to-slate-900 border border-purple-900/30 flex flex-col items-center justify-center text-slate-400 text-xs">
+                   <i class="fa-solid ${isAnime ? 'fa-film' : 'fa-book-open'} text-3xl mb-2 text-purple-400/70"></i>
+                   <span>Cover belum diunggah</span>
                </div>`;
 
         const collectBtn = AuthStorage.isLoggedIn()
-            ? `<button onclick="simpanKeKoleksi(${item.id}, this)" class="w-full py-2 px-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500 hover:text-slate-950 text-emerald-300 border border-emerald-500/30 text-xs font-bold transition flex items-center justify-center gap-1.5">
+            ? `<button onclick="simpanKeKoleksi(${item.id}, this)" class="w-full py-2.5 px-4 rounded-full bg-purple-600/20 hover:bg-purple-600 text-purple-200 hover:text-white border border-purple-500/30 text-xs font-bold transition flex items-center justify-center gap-1.5">
                    <i class="fa-solid fa-bookmark"></i> Simpan ke Koleksi
                </button>`
-            : `<a href="/login" class="block text-center w-full py-2 px-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-400 text-xs font-semibold transition">
-                   Login untuk mengoleksi
+            : `<a href="/login" class="block text-center w-full py-2.5 px-4 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 text-xs font-semibold transition">
+                   Login untuk Mengoleksi
                </a>`;
 
         return `
-            <article class="bg-slate-900/70 border border-slate-800 hover:border-slate-700 rounded-2xl p-4 flex flex-col justify-between gap-4 transition">
+            <article class="glass-card border border-purple-900/30 hover:border-purple-500/50 rounded-3xl p-4 flex flex-col justify-between gap-4 transition">
                 <div class="space-y-3">
                     ${coverHtml}
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full border ${badgeCls}">${item.type}</span>
-                        <span class="text-xs text-slate-500 font-mono">${item.release_year || '-'}</span>
+                        <span class="text-xs text-slate-400 font-mono">${item.release_year || '-'}</span>
                     </div>
                     <div>
-                        <h3 class="font-bold text-slate-100 text-base leading-snug">${escapeHtml(item.title)}</h3>
-                        <p class="text-[11px] text-emerald-400 mt-1"><i class="fa-solid fa-tag mr-1"></i> ${escapeHtml(item.genre)}</p>
-                        <p class="text-[11px] text-slate-500 mt-0.5"><i class="fa-solid fa-user-pen mr-1"></i> ${escapeHtml(item.creator || 'FlipPlay Studio')}</p>
+                        <h3 class="font-bold text-white text-base leading-snug">${escapeHtml(item.title)}</h3>
+                        <p class="text-[11px] text-purple-300 mt-1"><i class="fa-solid fa-tag mr-1"></i> ${escapeHtml(item.genre)}</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5"><i class="fa-solid fa-user-pen mr-1"></i> ${escapeHtml(item.creator || 'FlipPlay Studio')}</p>
                     </div>
                     <p class="text-xs text-slate-400 line-clamp-2">${escapeHtml(item.description || 'Belum ada sinopsis.')}</p>
                 </div>
-                <div class="pt-2 border-t border-slate-800/80">
+                <div class="pt-2 border-t border-purple-900/30">
                     ${collectBtn}
                 </div>
             </article>
@@ -197,9 +254,9 @@
         let html = '';
         for (let p = 1; p <= meta.last_page; p++) {
             const active = p === meta.current_page
-                ? 'bg-emerald-500 text-slate-950 font-bold'
-                : 'bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800';
-            html += `<button onclick="loadCatalog(${p})" class="px-3.5 py-1.5 rounded-xl text-xs transition ${active}">${p}</button>`;
+                ? 'gradient-brand text-white font-bold'
+                : 'bg-purple-950/30 text-slate-300 border border-purple-900/40 hover:bg-purple-900/40';
+            html += `<button onclick="loadCatalog(${p})" class="px-3.5 py-1.5 rounded-full text-xs transition ${active}">${p}</button>`;
         }
         el.innerHTML = html;
     }
@@ -210,8 +267,8 @@
         Object.entries(map).forEach(([key, id]) => {
             const btn = document.getElementById(id);
             btn.className = key === type
-                ? 'px-3.5 py-1.5 rounded-lg font-semibold transition bg-emerald-500 text-slate-950'
-                : 'px-3.5 py-1.5 rounded-lg font-semibold transition text-slate-400 hover:text-slate-200';
+                ? 'px-4 py-1.5 rounded-full font-bold transition gradient-brand text-white'
+                : 'px-4 py-1.5 rounded-full font-bold transition text-slate-300 hover:text-white';
         });
         loadCatalog(1);
     }
