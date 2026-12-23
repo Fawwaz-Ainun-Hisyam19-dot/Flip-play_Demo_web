@@ -11,10 +11,6 @@ class User extends Authenticatable implements JWTSubject
 {
     use HasFactory, Notifiable;
 
-    /**
-     * Kolom 'role' sengaja TIDAK dimasukkan ke $fillable
-     * agar tidak dapat dimanipulasi lewat mass assignment saat register.
-     */
     protected $fillable = [
         'name',
         'email',
