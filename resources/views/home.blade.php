@@ -450,38 +450,50 @@
     function renderMediaCard(item) {
         const isAnime = item.type === 'anime';
         const badgeCls = isAnime ? 'bg-purple-500/20 text-purple-300 border-purple-500/30' : 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30';
+        const detailUrl = `/media/${item.id}`;
 
         const coverHtml = item.thumbnail_url
-            ? `<img src="${item.thumbnail_url}" alt="${escapeHtml(item.title)}" class="w-full h-48 object-cover rounded-2xl border border-purple-900/30">`
-            : `<div class="w-full h-48 rounded-2xl bg-gradient-to-br from-purple-950/60 to-slate-900 border border-purple-900/30 flex flex-col items-center justify-center text-slate-400 text-xs">
+            ? `<div class="relative overflow-hidden rounded-2xl border border-purple-900/30">
+                   <img src="${item.thumbnail_url}" alt="${escapeHtml(item.title)}" class="w-full h-48 object-cover transition duration-500 group-hover:scale-105">
+                   <span class="absolute bottom-2.5 right-2.5 rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-sm opacity-0 group-hover:opacity-100 transition">
+                       Lihat Detail <i class="fa-solid fa-arrow-right ml-1"></i>
+                   </span>
+               </div>`
+            : `<div class="relative w-full h-48 rounded-2xl bg-gradient-to-br from-purple-950/60 to-slate-900 border border-purple-900/30 flex flex-col items-center justify-center text-slate-400 text-xs transition group-hover:border-purple-500/40">
                    <i class="fa-solid ${isAnime ? 'fa-film' : 'fa-book-open'} text-3xl mb-2 text-purple-400/70"></i>
                    <span>Cover belum diunggah</span>
+                   <span class="absolute bottom-2.5 right-2.5 rounded-full bg-purple-600/80 px-2.5 py-1 text-[10px] font-bold text-white opacity-0 group-hover:opacity-100 transition">
+                       Lihat Detail <i class="fa-solid fa-arrow-right ml-1"></i>
+                   </span>
                </div>`;
 
         const collectBtn = AuthStorage.isLoggedIn()
-            ? `<button onclick="simpanKeKoleksi(${item.id}, this)" class="w-full py-2.5 px-4 rounded-full bg-purple-600/20 hover:bg-purple-600 text-purple-200 hover:text-white border border-purple-500/30 text-xs font-bold transition flex items-center justify-center gap-1.5">
-                   <i class="fa-solid fa-bookmark"></i> Simpan ke Koleksi
+            ? `<button onclick="simpanKeKoleksi(${item.id}, this)" class="flex-1 py-2.5 px-3 rounded-full bg-purple-600/20 hover:bg-purple-600 text-purple-200 hover:text-white border border-purple-500/30 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                   <i class="fa-solid fa-bookmark"></i> Koleksi
                </button>`
-            : `<a href="/login" class="block text-center w-full py-2.5 px-4 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 text-xs font-semibold transition">
-                   Login untuk Mengoleksi
+            : `<a href="/login" class="flex-1 text-center py-2.5 px-3 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 text-xs font-semibold transition">
+                   Login
                </a>`;
 
         return `
-            <article class="glass-card border border-purple-900/30 hover:border-purple-500/50 rounded-3xl p-4 flex flex-col justify-between gap-4 transition">
-                <div class="space-y-3">
+            <article class="group glass-card border border-purple-900/30 hover:border-purple-500/60 hover:-translate-y-1 rounded-3xl p-4 flex flex-col justify-between gap-4 transition-all duration-300 shadow-lg hover:shadow-purple-950/50">
+                <a href="${detailUrl}" class="block space-y-3 focus:outline-none">
                     ${coverHtml}
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full border ${badgeCls}">${item.type}</span>
+                        <span class="text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full border ${badgeCls}">${escapeHtml(item.type)}</span>
                         <span class="text-xs text-slate-400 font-mono">${item.release_year || '-'}</span>
                     </div>
                     <div>
-                        <h3 class="font-bold text-white text-base leading-snug">${escapeHtml(item.title)}</h3>
+                        <h3 class="font-bold text-white group-hover:text-purple-300 text-base leading-snug transition">${escapeHtml(item.title)}</h3>
                         <p class="text-[11px] text-purple-300 mt-1"><i class="fa-solid fa-tag mr-1"></i> ${escapeHtml(item.genre)}</p>
                         <p class="text-[11px] text-slate-400 mt-0.5"><i class="fa-solid fa-user-pen mr-1"></i> ${escapeHtml(item.creator || 'FlipPlay Studio')}</p>
                     </div>
                     <p class="text-xs text-slate-400 line-clamp-2">${escapeHtml(item.description || 'Belum ada sinopsis.')}</p>
-                </div>
-                <div class="pt-2 border-t border-purple-900/30">
+                </a>
+                <div class="pt-3 border-t border-purple-900/30 flex items-center gap-2">
+                    <a href="${detailUrl}" class="flex-1 text-center py-2.5 px-3 rounded-full border border-purple-500/30 bg-purple-950/40 hover:bg-purple-600/30 text-purple-200 text-xs font-bold transition">
+                        <i class="fa-regular fa-eye mr-1"></i> Detail
+                    </a>
                     ${collectBtn}
                 </div>
             </article>

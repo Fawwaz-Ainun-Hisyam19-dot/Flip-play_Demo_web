@@ -53,21 +53,26 @@
             }
 
             container.innerHTML = items.map(m => `
-                <div class="glass-card border border-purple-900/30 rounded-3xl p-4 flex flex-col justify-between gap-3">
-                    <div class="space-y-2">
+                <div class="group glass-card border border-purple-900/30 hover:border-purple-500/50 rounded-3xl p-4 flex flex-col justify-between gap-3 transition">
+                    <a href="/media/${m.id}" class="block space-y-2 focus:outline-none">
                         ${m.thumbnail_url
-                            ? `<img src="${m.thumbnail_url}" alt="${m.title}" class="w-full h-40 object-cover rounded-2xl border border-purple-900/30">`
-                            : ''}
+                            ? `<img src="${m.thumbnail_url}" alt="${m.title}" class="w-full h-40 object-cover rounded-2xl border border-purple-900/30 group-hover:scale-[1.02] transition">`
+                            : `<div class="w-full h-40 rounded-2xl bg-gradient-to-br from-purple-950/60 to-slate-900 border border-purple-900/30 flex items-center justify-center text-purple-400/60"><i class="fa-solid ${m.type === 'anime' ? 'fa-film' : 'fa-book-open'} text-3xl"></i></div>`}
                         <div class="flex items-center justify-between text-[10px]">
                             <span class="uppercase font-bold px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">${m.type}</span>
                             <span class="text-cyan-300 font-semibold">${m.collection_status || 'watching'}</span>
                         </div>
-                        <h3 class="font-bold text-white text-sm">${m.title}</h3>
+                        <h3 class="font-bold text-white group-hover:text-purple-300 text-sm transition">${m.title}</h3>
                         <p class="text-[11px] text-slate-400">${m.genre}</p>
+                    </a>
+                    <div class="flex items-center gap-2 pt-2 border-t border-purple-900/30">
+                        <a href="/media/${m.id}" class="flex-1 text-center py-2 rounded-full border border-purple-500/30 bg-purple-950/40 hover:bg-purple-600/30 text-purple-200 text-xs font-semibold transition">
+                            Detail
+                        </a>
+                        <button onclick="removeFromCollection(${m.id}, this)" class="flex-1 py-2 rounded-full bg-rose-500/10 hover:bg-rose-600 hover:text-white text-rose-300 border border-rose-500/30 text-xs font-semibold transition">
+                            <i class="fa-solid fa-trash-can mr-1"></i> Hapus
+                        </button>
                     </div>
-                    <button onclick="removeFromCollection(${m.id}, this)" class="w-full py-2 rounded-full bg-rose-500/10 hover:bg-rose-600 hover:text-white text-rose-300 border border-rose-500/30 text-xs font-semibold transition">
-                        <i class="fa-solid fa-trash-can mr-1.5"></i> Hapus dari Koleksi
-                    </button>
                 </div>
             `).join('');
         } catch (err) {

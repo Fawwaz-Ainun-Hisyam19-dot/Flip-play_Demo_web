@@ -51,51 +51,51 @@
             </a>
 
             <!-- Navigasi Utama Lengkap -->
-            <nav class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm font-semibold">
+            <nav class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs font-semibold whitespace-nowrap">
                 <a href="/#beranda" class="transition {{ request()->is('/') ? 'text-white' : 'text-slate-300 hover:text-white' }}">
                     Beranda
                 </a>
-                <a href="/#vibe-grid" class="text-slate-300 transition hover:text-purple-300">
+                <a href="/#vibe-grid" class="hidden md:inline-block text-slate-300 transition hover:text-purple-300">
                     The Vibe Grid
                 </a>
                 <a href="/#katalog" class="text-slate-300 transition hover:text-purple-300">
                     Katalog
                 </a>
-                <a href="/#tentang" class="hidden lg:inline-block text-slate-300 transition hover:text-purple-300">
+                <a href="/#tentang" class="hidden xl:inline-block text-slate-300 transition hover:text-purple-300">
                     Tentang
                 </a>
-                <a href="/#kontak" class="hidden lg:inline-block text-slate-300 transition hover:text-purple-300">
+                <a href="/#kontak" class="hidden xl:inline-block text-slate-300 transition hover:text-purple-300">
                     Kontak
                 </a>
 
                 <!-- Muncul hanya saat sudah login -->
                 <a id="navCollections" href="/collections" class="hidden transition {{ request()->is('collections') ? 'text-purple-300' : 'text-slate-300 hover:text-white' }}">
-                    <i class="fa-solid fa-bookmark mr-1 text-purple-400"></i> Koleksi Saya
+                    <i class="fa-solid fa-bookmark mr-1 text-purple-400"></i> Koleksi
                 </a>
 
                 <!-- Muncul HANYA untuk role 'creator' -->
-                <a id="navCreatorStudio" href="/creator-studio" class="hidden rounded-full border border-purple-500/40 bg-purple-500/15 px-3.5 py-1.5 text-xs font-bold text-purple-200 transition hover:bg-purple-600 hover:text-white {{ request()->is('creator-studio') ? 'ring-2 ring-purple-400/50' : '' }}">
+                <a id="navCreatorStudio" href="/creator-studio" class="hidden rounded-full border border-purple-500/40 bg-purple-500/15 px-3 py-1.5 text-xs font-bold text-purple-200 transition hover:bg-purple-600 hover:text-white {{ request()->is('creator-studio') ? 'ring-2 ring-purple-400/50' : '' }}">
                     <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Creator Studio
                 </a>
 
                 <!-- Guest Buttons -->
                 <div id="navGuest" class="flex items-center gap-2 pl-2 border-l border-purple-900/40">
-                    <a href="/login" class="rounded-full border border-purple-700/40 bg-purple-950/40 px-4 py-2 text-xs font-bold text-slate-200 transition hover:border-purple-400 hover:text-white">
+                    <a href="/login" class="rounded-full border border-purple-700/40 bg-purple-950/40 px-4 py-1.5 text-xs font-bold text-slate-200 transition hover:border-purple-400 hover:text-white">
                         Login
                     </a>
-                    <a href="/register" class="rounded-full gradient-brand px-4 py-2 text-xs font-bold text-white shadow-lg shadow-purple-600/25 transition hover:scale-105">
+                    <a href="/register" class="rounded-full gradient-brand px-4 py-1.5 text-xs font-bold text-white shadow-lg shadow-purple-600/25 transition hover:scale-105">
                         Register
                     </a>
                 </div>
 
                 <!-- Authenticated User & Logout -->
                 <div id="navAuth" class="hidden flex items-center gap-2 pl-2 border-l border-purple-900/40">
-                    <div class="hidden sm:flex items-center gap-2 rounded-full border border-purple-800/40 bg-purple-950/30 px-3 py-1.5 text-xs">
+                    <div class="hidden sm:flex items-center gap-1.5 rounded-full border border-purple-800/40 bg-purple-950/30 px-2.5 py-1 text-xs">
                         <i class="fa-solid fa-circle-user text-purple-400"></i>
-                        <span id="navUserName" class="max-w-[120px] truncate text-slate-100">User</span>
-                        <span id="navUserRole" class="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase">user</span>
+                        <span id="navUserName" class="max-w-[110px] truncate text-slate-100">User</span>
+                        <span id="navUserRole" class="rounded-full px-1.5 py-0.5 text-[9px] font-bold uppercase">user</span>
                     </div>
-                    <button id="btnLogout" onclick="performLogout()" class="rounded-full border border-rose-500/30 bg-rose-500/10 px-3.5 py-1.5 text-xs font-bold text-rose-300 transition hover:bg-rose-600 hover:text-white">
+                    <button id="btnLogout" onclick="performLogout()" class="rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-bold text-rose-300 transition hover:bg-rose-600 hover:text-white">
                         <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
                     </button>
                 </div>

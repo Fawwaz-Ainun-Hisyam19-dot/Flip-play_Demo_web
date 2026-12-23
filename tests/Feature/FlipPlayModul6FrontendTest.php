@@ -13,5 +13,6 @@ class FlipPlayModul6FrontendTest extends TestCase
         $this->get('/register')->assertStatus(200)->assertSee('/api/auth/register');
         $this->get('/collections')->assertStatus(200)->assertSee('apiFetch');
         $this->get('/creator-studio')->assertStatus(200)->assertSee('FormData');
+        $this->get('/media/1')->assertStatus(200)->assertSee('/media/');
     }
 }
